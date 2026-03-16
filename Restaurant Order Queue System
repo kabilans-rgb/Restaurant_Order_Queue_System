@@ -1,0 +1,74 @@
+# Restaurant Order Queue System using List
+
+orders = []
+
+# Add order
+def add_order():
+    order = input("Enter customer order: ")
+    orders.append(order)
+    print("Order added to queue!\n")
+
+# Serve order
+def serve_order():
+    if len(orders) == 0:
+        print("No orders to serve.\n")
+    else:
+        served = orders.pop(0)   # remove first order
+        print("Served order:", served, "\n")
+
+# Display all orders
+def display_orders():
+    if len(orders) == 0:
+        print("No pending orders.\n")
+    else:
+        print("\nCurrent Order Queue:")
+        for i in range(len(orders)):
+            print(i+1, ".", orders[i])
+        print()
+
+# Search order
+def search_order():
+    item = input("Enter order to search: ")
+    if item in orders:
+        print("Order found in queue.\n")
+    else:
+        print("Order not found.\n")
+
+# Count orders
+def count_orders():
+    print("Total pending orders:", len(orders), "\n")
+
+
+# Main menu
+while True:
+    print("------ Restaurant Order Queue System ------")
+    print("1. Add Order")
+    print("2. Serve Order")
+    print("3. Display Orders")
+    print("4. Search Order")
+    print("5. Count Orders")
+    print("6. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        add_order()
+
+    elif choice == 2:
+        serve_order()
+
+    elif choice == 3:
+        display_orders()
+
+    elif choice == 4:
+        search_order()
+
+    elif choice == 5:
+        count_orders()
+
+    elif choice == 6:
+        print("Exiting system...")
+        break
+
+    else:
+        print("Invalid choice! Try again.\n")
